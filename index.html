@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASSCE English Language Exam | HangOut Publications</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4AF37;
+  --deep-green: #1B4D2E;
+  --kente-red: #C0392B;
+  --kente-yellow: #F4D03F;
+  --kente-blue: #1A5276;
+  --adinkra-brown: #6B3A1F;
+  --cream: #FDF6E3;
+  --white: #FFFFFF;
+  --dark: #1a1a1a;
+  --success: #27AE60;
+  --warn: #E67E22;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #0d1b0f;
+  min-height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* KENTE PATTERN BACKGROUND */
+.kente-bg {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0px, transparent 18px, rgba(212,175,55,0.08) 18px, rgba(212,175,55,0.08) 20px),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 18px, rgba(192,57,43,0.08) 18px, rgba(192,57,43,0.08) 20px),
+    repeating-linear-gradient(45deg, transparent 0px, transparent 8px, rgba(27,77,46,0.05) 8px, rgba(27,77,46,0.05) 9px);
+}
+
+/* SCREENS */
+.screen { display: none; position: relative; z-index: 10; min-height: 100vh; }
+.screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+
+/* LOGO */
+.logo-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; }
+.logo-svg { width: 80px; height: 80px; filter: drop-shadow(0 4px 12px rgba(212,175,55,0.5)); }
+.logo-text { text-align: center; margin-top: 6px; }
+.logo-text .brand { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); letter-spacing: 2px; }
+.logo-text .sub { font-size: 0.65rem; color: #aaa; letter-spacing: 3px; text-transform: uppercase; }
+
+/* CARD */
+.card {
+  background: linear-gradient(145deg, rgba(27,77,46,0.95), rgba(15,40,25,0.98));
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 580px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 30px rgba(212,175,55,0.15);
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--kente-red), var(--gold), var(--kente-yellow), var(--deep-green), var(--gold));
+}
+
+/* ADINKRA WATERMARK */
+.card::after {
+  content: '⬡';
+  position: absolute; bottom: -20px; right: -20px;
+  font-size: 120px; color: rgba(212,175,55,0.04);
+  pointer-events: none;
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.card-sub {
+  color: #aaa; font-size: 0.8rem; text-align: center; margin-bottom: 24px;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* FORM */
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; color: var(--gold); font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; }
+.form-group input, .form-group select {
+  width: 100%; padding: 12px 16px;
+  background: rgba(0,0,0,0.3); border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 10px; color: white; font-family: 'Nunito', sans-serif; font-size: 0.95rem;
+  transition: border-color 0.3s;
+}
+.form-group input:focus, .form-group select:focus { outline: none; border-color: var(--gold); }
+.form-group select option { background: #1B4D2E; color: white; }
+
+/* BUTTONS */
+.btn {
+  width: 100%; padding: 14px; border: none; border-radius: 12px;
+  font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+  cursor: pointer; transition: all 0.3s; letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.btn-gold {
+  background: linear-gradient(135deg, #D4AF37, #F4D03F, #D4AF37);
+  color: var(--dark); box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212,175,55,0.5); }
+.btn-green { background: #25D366; color: white; }
+.btn-red { background: #C0392B; color: white; }
+.btn-blue { background: #1A5276; color: white; }
+.btn-sm { width: auto; padding: 10px 20px; font-size: 0.85rem; margin: 6px; border-radius: 10px; }
+
+/* PASSWORD */
+.pwd-overlay {
+  display: none;
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 999;
+  background: rgba(0,0,0,0.9); align-items: center; justify-content: center;
+}
+.pwd-overlay.active { display: flex; }
+.pwd-box {
+  background: linear-gradient(145deg, #1B4D2E, #0d2b1a);
+  border: 2px solid var(--gold); border-radius: 20px;
+  padding: 40px; width: 360px; text-align: center;
+}
+.pwd-box h3 { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; }
+.pwd-box p { color: #aaa; font-size: 0.85rem; margin-bottom: 20px; }
+.pwd-input {
+  width: 100%; padding: 12px 16px; background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(212,175,55,0.4); border-radius: 10px;
+  color: white; font-size: 1.1rem; text-align: center; letter-spacing: 4px;
+  font-family: 'Nunito', sans-serif; margin-bottom: 16px;
+}
+.pwd-input:focus { outline: none; border-color: var(--gold); }
+.pwd-err { color: var(--kente-red); font-size: 0.85rem; margin-top: 8px; display: none; }
+
+/* EXAM SCREEN */
+#examScreen { padding: 0; }
+.exam-wrapper { width: 100%; max-width: 820px; margin: 0 auto; padding: 20px; }
+
+/* TIMER BAR */
+.timer-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: linear-gradient(90deg, #1B4D2E, #0d2b1a);
+  border-bottom: 3px solid var(--gold);
+  padding: 10px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.timer-display {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; color: var(--gold); letter-spacing: 2px;
+}
+.timer-display.warn { color: var(--kente-yellow); animation: pulse 0.5s infinite alternate; }
+.timer-display.danger { color: var(--kente-red); animation: pulse 0.3s infinite alternate; }
+@keyframes pulse { from { opacity: 1; } to { opacity: 0.5; } }
+
+.violation-badge {
+  background: rgba(192,57,43,0.2); border: 1px solid var(--kente-red);
+  border-radius: 20px; padding: 4px 14px; color: var(--kente-red);
+  font-size: 0.8rem; font-weight: 700;
+}
+
+/* WATERMARK */
+.exam-watermark {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-30deg);
+  font-family: 'Playfair Display', serif; font-size: 2.5rem; color: rgba(212,175,55,0.06);
+  pointer-events: none; z-index: 1; white-space: nowrap;
+}
+
+/* SECTION HEADER */
+.section-header {
+  background: linear-gradient(135deg, rgba(27,77,46,0.9), rgba(26,82,118,0.9));
+  border: 2px solid var(--gold); border-radius: 16px;
+  padding: 20px 24px; margin: 80px 0 24px;
+  position: relative; overflow: hidden;
+}
+.section-header h2 {
+  font-family: 'Playfair Display', serif; color: var(--gold);
+  font-size: 1.3rem; margin-bottom: 4px;
+}
+.section-header p { color: #aaa; font-size: 0.85rem; }
+.kente-stripe {
+  position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+  background: repeating-linear-gradient(90deg, var(--kente-red) 0px, var(--kente-red) 10px, var(--gold) 10px, var(--gold) 20px, var(--deep-green) 20px, var(--deep-green) 30px);
+}
+
+/* QUESTION CARD */
+.question-card {
+  background: linear-gradient(145deg, rgba(27,77,46,0.7), rgba(13,27,15,0.9));
+  border: 1px solid rgba(212,175,55,0.25);
+  border-radius: 14px; padding: 22px; margin-bottom: 16px;
+  transition: border-color 0.3s;
+}
+.question-card:hover { border-color: rgba(212,175,55,0.5); }
+.question-card.answered { border-color: rgba(39,174,96,0.5); }
+
+.question-num {
+  display: inline-block; background: var(--gold); color: var(--dark);
+  border-radius: 50%; width: 28px; height: 28px; line-height: 28px;
+  text-align: center; font-weight: 800; font-size: 0.8rem; margin-bottom: 10px;
+}
+.question-text { color: #e8e8e8; font-size: 0.95rem; line-height: 1.6; margin-bottom: 14px; }
+.question-text strong { color: var(--gold); }
+
+/* OPTIONS */
+.options-grid { display: grid; gap: 8px; }
+.option-label {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(0,0,0,0.3); border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 10px; padding: 12px 14px; cursor: pointer;
+  transition: all 0.2s; color: #ddd;
+}
+.option-label:hover { background: rgba(212,175,55,0.1); border-color: var(--gold); }
+.option-label input[type="radio"] { display: none; }
+.option-label.selected { background: rgba(27,77,46,0.6); border-color: var(--gold); color: white; }
+.option-key {
+  display: inline-flex; width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(212,175,55,0.2); border: 1px solid var(--gold);
+  align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: var(--gold);
+  flex-shrink: 0;
+}
+.option-label.selected .option-key { background: var(--gold); color: var(--dark); }
+
+/* ESSAY TEXTAREA */
+.essay-area {
+  width: 100%; min-height: 180px; padding: 14px;
+  background: rgba(0,0,0,0.3); border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 10px; color: #ddd; font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem; line-height: 1.6; resize: vertical;
+}
+.essay-area:focus { outline: none; border-color: var(--gold); }
+.word-count { color: #888; font-size: 0.8rem; margin-top: 6px; text-align: right; }
+
+/* SUBMIT BTN AREA */
+.submit-area {
+  text-align: center; padding: 30px 0 60px;
+}
+.submit-btn {
+  padding: 16px 60px; background: linear-gradient(135deg, var(--kente-red), #8B0000);
+  border: 2px solid var(--gold); border-radius: 14px;
+  color: white; font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: 1.1rem; cursor: pointer; letter-spacing: 1px;
+  transition: all 0.3s; text-transform: uppercase;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(192,57,43,0.5); }
+
+/* RESULT SCREEN */
+.result-card {
+  background: linear-gradient(145deg, rgba(27,77,46,0.95), rgba(15,40,25,0.98));
+  border: 2px solid var(--gold); border-radius: 20px;
+  width: 100%; max-width: 700px; padding: 36px 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.grade-badge {
+  display: inline-block; font-family: 'Playfair Display', serif;
+  font-size: 4rem; font-weight: 900; width: 110px; height: 110px;
+  line-height: 110px; text-align: center; border-radius: 50%;
+  border: 4px solid var(--gold); margin: 0 auto 16px;
+  box-shadow: 0 0 30px rgba(212,175,55,0.3);
+}
+.grade-A { background: radial-gradient(circle, #1B4D2E, #0d2b1a); color: #2ECC71; }
+.grade-B { background: radial-gradient(circle, #1A5276, #0d2b3a); color: #3498DB; }
+.grade-C { background: radial-gradient(circle, #5D3A1A, #3d2510); color: #F39C12; }
+.grade-D { background: radial-gradient(circle, #641E16, #3d1210); color: #E74C3C; }
+
+.score-text { text-align: center; color: #aaa; font-size: 1rem; margin-bottom: 6px; }
+.score-big { text-align: center; font-family: 'Playfair Display', serif; color: var(--gold); font-size: 2rem; margin-bottom: 20px; }
+
+.motivation-box {
+  background: linear-gradient(135deg, rgba(107,58,31,0.4), rgba(212,175,55,0.1));
+  border: 1px solid rgba(212,175,55,0.4); border-radius: 14px;
+  padding: 18px 22px; margin: 16px 0; text-align: center;
+}
+.motivation-text { font-family: 'Kalam', cursive; font-style: italic; color: var(--kente-yellow); font-size: 1.05rem; line-height: 1.6; }
+.motivation-credit { color: #888; font-size: 0.75rem; margin-top: 8px; }
+
+/* ANSWER BREAKDOWN */
+.breakdown-item {
+  background: rgba(0,0,0,0.3); border-radius: 10px; padding: 14px 16px;
+  margin-bottom: 10px; border-left: 4px solid transparent;
+}
+.breakdown-item.correct { border-left-color: var(--success); }
+.breakdown-item.wrong { border-left-color: var(--kente-red); }
+.breakdown-item.essay { border-left-color: var(--kente-blue); }
+.breakdown-q { color: #ccc; font-size: 0.85rem; margin-bottom: 6px; }
+.breakdown-ans { font-size: 0.8rem; }
+.ans-correct { color: #2ECC71; }
+.ans-wrong { color: #E74C3C; }
+
+/* SECURITY OVERLAY */
+.security-overlay {
+  display: none;
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999;
+  align-items: center; justify-content: center;
+  flex-direction: column; gap: 20px;
+  background: rgba(0,0,0,0.97);
+}
+.security-overlay.active { display: flex; }
+.security-overlay.strobe { animation: strobe 0.15s infinite; }
+@keyframes strobe {
+  0% { background: rgba(192,57,43,0.95); }
+  50% { background: rgba(0,0,0,0.97); }
+  100% { background: rgba(192,57,43,0.95); }
+}
+.security-msg { color: white; font-size: 1.4rem; font-weight: 800; text-align: center; max-width: 400px; }
+.security-dismiss {
+  padding: 12px 30px; background: var(--kente-red); border: 2px solid var(--gold);
+  border-radius: 10px; color: white; font-weight: 800; cursor: pointer; font-size: 1rem;
+}
+
+/* MID EXAM POPUP */
+.mid-popup {
+  display: none;
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 5000;
+  background: rgba(0,0,0,0.85); align-items: center; justify-content: center;
+}
+.mid-popup.active { display: flex; }
+.mid-popup-box {
+  background: linear-gradient(145deg, rgba(27,77,46,0.98), rgba(107,58,31,0.98));
+  border: 3px solid var(--gold); border-radius: 20px;
+  padding: 40px; max-width: 440px; text-align: center;
+  position: relative; overflow: hidden;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.mid-popup-box h3 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.5rem; margin-bottom: 12px; }
+.mid-popup-ewe { font-family: 'Kalam', cursive; color: var(--kente-yellow); font-size: 1.1rem; margin-bottom: 8px; font-style: italic; }
+.mid-popup-en { color: #ddd; font-size: 0.95rem; margin-bottom: 20px; }
+.adinkra-deco { font-size: 3rem; margin-bottom: 10px; }
+
+/* INACTIVITY */
+.inactivity-overlay {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 8000; background: rgba(0,0,0,0.9);
+  align-items: center; justify-content: center; flex-direction: column;
+}
+.inactivity-overlay.active { display: flex; }
+.inactivity-box { background: #1B4D2E; border: 2px solid var(--gold); border-radius: 16px; padding: 30px; text-align: center; }
+.countdown-circle {
+  width: 80px; height: 80px; border-radius: 50%;
+  border: 4px solid var(--kente-red); line-height: 80px;
+  font-size: 2rem; font-weight: 900; color: var(--kente-red);
+  margin: 0 auto 16px; background: rgba(192,57,43,0.1);
+}
+
+/* PROGRESS BAR */
+.progress-wrap { margin-bottom: 20px; }
+.progress-label { color: #aaa; font-size: 0.8rem; margin-bottom: 6px; }
+.progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--deep-green), var(--gold)); transition: width 0.3s; }
+
+/* FOOTER */
+.footer { text-align: center; color: #555; font-size: 0.75rem; padding: 20px; margin-top: 20px; }
+.footer span { color: var(--gold); }
+
+/* DIVIDER */
+.kente-divider {
+  height: 6px; border-radius: 3px; margin: 20px 0;
+  background: repeating-linear-gradient(90deg, var(--kente-red) 0px, var(--kente-red) 10px, var(--gold) 10px, var(--gold) 20px, var(--deep-green) 20px, var(--deep-green) 30px);
+}
+
+/* RESULT ACTIONS */
+.result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0; }
+
+/* PRINT - Only show the result slip */
+@media print {
+  body * { visibility: hidden !important; }
+  #printSlip, #printSlip * { visibility: visible !important; }
+  #printSlip {
+    position: fixed !important; top: 0; left: 0; width: 100%;
+    background: white !important; color: black !important;
+    padding: 40px; font-family: 'Nunito', sans-serif;
+  }
+}
+
+/* MCQ ONE-AT-A-TIME NAVIGATOR */
+.mcq-navigator {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: linear-gradient(90deg, #0d2b1a, #1B4D2E);
+  border-top: 2px solid var(--gold);
+  padding: 12px 20px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.mcq-nav-info { color: var(--gold); font-weight: 700; font-size: 0.9rem; text-align: center; flex: 1; }
+.mcq-nav-btn {
+  padding: 10px 22px; border: 2px solid var(--gold); border-radius: 10px;
+  background: transparent; color: var(--gold); font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
+}
+.mcq-nav-btn:hover { background: var(--gold); color: var(--dark); }
+.mcq-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.mcq-nav-btn.next-btn { background: var(--gold); color: var(--dark); }
+
+/* DOT TRACKER */
+.dot-tracker { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 340px; margin: 0 auto; }
+.q-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(212,175,55,0.3);
+  transition: all 0.2s;
+}
+.q-dot.answered { background: var(--success); border-color: var(--success); }
+.q-dot.current { background: var(--gold); border-color: var(--gold); transform: scale(1.4); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d1b0f; }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+.info-row { display: flex; justify-content: space-between; color: #888; font-size: 0.8rem; margin-bottom: 16px; }
+.info-val { color: var(--gold); font-weight: 700; }
+
+.section-instruction { background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); border-radius: 10px; padding: 12px 16px; color: #bbb; font-size: 0.85rem; margin-bottom: 16px; }
+
+.tip-chip { display: inline-block; background: rgba(27,77,46,0.5); border: 1px solid rgba(39,174,96,0.3); border-radius: 20px; padding: 4px 12px; color: #2ECC71; font-size: 0.75rem; margin: 4px; }
+</style>
+</head>
+<body>
+<div class="kente-bg"></div>
+
+<!-- PASSWORD OVERLAY -->
+<div class="pwd-overlay active" id="pwdOverlay">
+  <div class="pwd-box">
+    <div style="font-size:2.5rem;margin-bottom:10px;">🔐</div>
+    <h3>Exam Access Code</h3>
+    <p>Enter the password provided by your teacher to begin the WASSCE English Language Exam</p>
+    <input type="password" class="pwd-input" id="pwdInput" placeholder="••••••••" maxlength="20">
+    <button class="btn btn-gold" onclick="checkPassword()" style="width:100%">UNLOCK EXAM</button>
+    <p class="pwd-err" id="pwdErr">❌ Incorrect password. Try again.</p>
+    <div style="margin-top:16px; color:#555; font-size:0.75rem;">HangOut Publications · UPSA</div>
+  </div>
+</div>
+
+<!-- SECURITY OVERLAY -->
+<div class="security-overlay" id="securityOverlay">
+  <div style="font-size:4rem;">🚨</div>
+  <div class="security-msg" id="securityMsg">TAB SWITCHING DETECTED!<br><br>Return to your exam immediately.</div>
+  <button class="security-dismiss" onclick="dismissSecurity()">RETURN TO EXAM</button>
+  <div style="color:#aaa;font-size:0.8rem;" id="violationCount">Violations: 0/3</div>
+</div>
+
+<!-- MID-EXAM POPUP -->
+<div class="mid-popup" id="midPopup">
+  <div class="mid-popup-box">
+    <div class="adinkra-deco">✊🌿</div>
+    <h3>Akwaba! Keep Going!</h3>
+    <p class="mid-popup-ewe">"Ɖe gbɔ na ŋkeke sia — ŋutifafa va le ɖevi si gbɔna."</p>
+    <p class="mid-popup-en">"Focus on today — success comes to the child who persists."</p>
+    <div style="border-top:1px solid rgba(212,175,55,0.3); padding-top:12px; margin-top:8px; color:#aaa; font-size:0.8rem;">✍️ Write fully. Think clearly. You CAN do this!</div>
+    <button class="btn btn-gold" style="margin-top:16px;width:100%;" onclick="closeMidPopup()">CONTINUE EXAM 💪</button>
+    <div style="color:#555;font-size:0.7rem;margin-top:8px;">HangOut Publications</div>
+  </div>
+</div>
+
+<!-- INACTIVITY OVERLAY -->
+<div class="inactivity-overlay" id="inactivityOverlay">
+  <div class="inactivity-box">
+    <div style="font-size:2rem;margin-bottom:12px;">⏰</div>
+    <div style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:8px;">Are you still there?</div>
+    <div style="color:#aaa;font-size:0.9rem;margin-bottom:16px;">Exam will auto-submit in:</div>
+    <div class="countdown-circle" id="inactivityCount">30</div>
+    <div style="color:#aaa;font-size:0.85rem;">Move your mouse or tap to continue</div>
+  </div>
+</div>
+
+<!-- REGISTRATION SCREEN -->
+<div class="screen active" id="registerScreen">
+  <div class="logo-wrap">
+    <!-- HangOut Publications SVG Logo -->
+    <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" fill="#1B4D2E" stroke="#D4AF37" stroke-width="3"/>
+      <circle cx="50" cy="50" r="34" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.5"/>
+      <!-- Globe lines -->
+      <ellipse cx="50" cy="50" rx="22" ry="34" fill="none" stroke="#4CAF50" stroke-width="1.5"/>
+      <line x1="16" y1="50" x2="84" y2="50" stroke="#4CAF50" stroke-width="1.5"/>
+      <line x1="50" y1="16" x2="50" y2="84" stroke="#4CAF50" stroke-width="1.5"/>
+      <ellipse cx="50" cy="50" rx="34" ry="34" fill="none" stroke="#4CAF50" stroke-width="1.8"/>
+      <!-- Graduation cap -->
+      <polygon points="50,22 72,32 50,42 28,32" fill="#D4AF37"/>
+      <rect x="67" y="32" width="3" height="14" fill="#D4AF37"/>
+      <circle cx="68.5" cy="46" r="3" fill="#D4AF37"/>
+      <!-- Orange checkmark -->
+      <circle cx="70" cy="70" r="14" fill="#FF6B35"/>
+      <polyline points="63,70 68,76 77,63" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="logo-text">
+      <div class="brand">HangOut</div>
+      <div class="sub">Publications</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kente-stripe"></div>
+    <div class="card-title">WASSCE English Language</div>
+    <div class="card-sub">SC 2025 · Objective & Essay · 60 Minutes</div>
+    <div class="kente-divider"></div>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="regName" placeholder="e.g. Kofi Mensah Asante" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label>Student / Index Number</label>
+      <input type="text" id="regId" placeholder="e.g. 7102143958" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label>School / Institution</label>
+      <select id="regSchool">
+        <option value="">-- Select School --</option>
+        <option>UPSA (University of Professional Studies)</option>
+        <option>University of Ghana, Legon</option>
+        <option>Accra Technical University</option>
+        <option>Achimota School</option>
+        <option>Presbyterian Boys' Secondary School (PRESEC)</option>
+        <option>Ghana National College</option>
+        <option>St. Augustine's College</option>
+        <option>Prempeh College</option>
+        <option>Mfantsipim School</option>
+        <option>Wesley Girls' High School</option>
+        <option>Holy Child School</option>
+        <option>Our Lady of Apostles (OLA)</option>
+        <option>St. Louis Senior High School</option>
+        <option>Kumasi Girls High School</option>
+        <option>Opoku Ware School</option>
+        <option>Adisadel College</option>
+        <option>Labone Senior High School</option>
+        <option>Accra Academy</option>
+        <option>Accra Girls Senior High School</option>
+        <option>Ghana Secondary Technical School</option>
+        <option>Tema Secondary School</option>
+        <option>Legon Presec</option>
+        <option>Osei Kyeretwie Senior High School</option>
+        <option>Sunyani Senior High School</option>
+        <option>Tamale Secondary School</option>
+        <option>Northern School of Business (NoSBO)</option>
+        <option>Bolgatanga Senior High School</option>
+        <option>Wa Senior High School</option>
+        <option>Sekondi College</option>
+        <option>Takoradi Technical Institute</option>
+        <option>Other SHS in Ghana</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Programme</label>
+      <select id="regProg">
+        <option value="">-- Select Programme --</option>
+        <optgroup label="Science">
+          <option>General Science</option>
+          <option>Agricultural Science</option>
+          <option>Home Economics (Science)</option>
+        </optgroup>
+        <optgroup label="Arts">
+          <option>General Arts</option>
+          <option>Visual Arts</option>
+          <option>Home Economics (Arts)</option>
+        </optgroup>
+        <optgroup label="Business">
+          <option>Business</option>
+          <option>Accounting</option>
+          <option>Marketing</option>
+        </optgroup>
+        <optgroup label="Technical/Vocational">
+          <option>Technical Programme</option>
+          <option>Vocational Programme</option>
+          <option>Building Technology</option>
+        </optgroup>
+        <optgroup label="University">
+          <option>BSc Information Technology</option>
+          <option>BBA Business Administration</option>
+          <option>BA English Studies</option>
+          <option>Other University Programme</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="kente-divider"></div>
+    <div style="background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);border-radius:10px;padding:12px;margin-bottom:16px;color:#ddd;font-size:0.82rem;">
+      ⚠️ <strong style="color:var(--kente-red);">Exam Rules:</strong> 60 minutes · 1 attempt only · No tab switching · No right-clicking · Your activity is monitored. 3 violations = auto-submit.
+    </div>
+    <button class="btn btn-gold" onclick="startExam()">BEGIN EXAMINATION 📝</button>
+  </div>
+  <div class="footer">© 2025 <span>HangOut Publications</span> · WASSCE English Language · Powered by HangOut Exam Hub</div>
+</div>
+
+<!-- EXAM SCREEN -->
+<div class="screen" id="examScreen">
+  <div class="timer-bar">
+    <div>
+      <div style="color:#aaa;font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;">Time Remaining</div>
+      <div class="timer-display" id="timerDisplay">60:00</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="color:var(--gold);font-size:0.8rem;font-weight:700;" id="studentNameDisplay">Student</div>
+      <div style="color:#aaa;font-size:0.7rem;" id="studentIdDisplay">ID: —</div>
+    </div>
+    <div>
+      <div class="violation-badge" id="violBadge">⚠️ Violations: 0/3</div>
+    </div>
+  </div>
+
+  <div class="exam-watermark" id="examWatermark">HangOut Publications</div>
+
+  <div class="exam-wrapper">
+    <div id="examContent"></div>
+    <div class="submit-area">
+      <div class="progress-wrap">
+        <div class="progress-label" id="progressLabel">Questions answered: 0 / 50</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+      <button class="submit-btn" onclick="confirmSubmit()">📤 SUBMIT EXAMINATION</button>
+    </div>
+  </div>
+  <div class="footer">© 2025 <span>HangOut Publications</span> · SC 3022 / SC 302108 · WASSCE English Language</div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="screen" id="resultScreen">
+  <div class="result-card" id="resultCard">
+    <div class="kente-stripe"></div>
+    <div style="text-align:center;margin-bottom:20px;">
+      <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:8px;">
+        <circle cx="50" cy="50" r="46" fill="#1B4D2E" stroke="#D4AF37" stroke-width="3"/>
+        <ellipse cx="50" cy="50" rx="22" ry="34" fill="none" stroke="#4CAF50" stroke-width="1.5"/>
+        <line x1="16" y1="50" x2="84" y2="50" stroke="#4CAF50" stroke-width="1.5"/>
+        <ellipse cx="50" cy="50" rx="34" ry="34" fill="none" stroke="#4CAF50" stroke-width="1.8"/>
+        <polygon points="50,22 72,32 50,42 28,32" fill="#D4AF37"/>
+        <circle cx="70" cy="70" r="14" fill="#FF6B35"/>
+        <polyline points="63,70 68,76 77,63" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="card-title">Examination Complete</div>
+      <div class="card-sub">WASSCE English Language · SC 2025</div>
+    </div>
+
+    <div class="kente-divider"></div>
+    <div id="resultInfo" class="info-row"></div>
+    <div style="text-align:center;margin:20px 0;">
+      <div class="grade-badge" id="gradeBadge">A</div>
+      <div class="score-text">Total Score (Objectives)</div>
+      <div class="score-big" id="scoreText">0 / 50</div>
+    </div>
+
+    <div class="motivation-box" id="motivationBox">
+      <div class="motivation-text" id="motivationText"></div>
+      <div class="motivation-credit">— HangOut Publications</div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-green btn-sm" onclick="shareWhatsApp()">📱 WhatsApp Result</button>
+      <button class="btn btn-red btn-sm" onclick="shareGmail()">📧 Email Result</button>
+      <button class="btn btn-blue btn-sm" onclick="printSlip()">🖨️ Print Result Slip</button>
+    </div>
+
+    <!-- HIDDEN PRINT SLIP - Only this prints -->
+    <div id="printSlip" style="display:none;font-family:Georgia,serif;color:#111;background:white;padding:30px;">
+
+      <!-- HEADER -->
+      <div style="text-align:center;border-bottom:4px solid #1B4D2E;padding-bottom:16px;margin-bottom:20px;">
+        <div style="font-size:1.3rem;font-weight:900;color:#1B4D2E;letter-spacing:3px;">HANGOUT PUBLICATIONS</div>
+        <div style="font-size:0.8rem;color:#555;letter-spacing:2px;text-transform:uppercase;margin-top:4px;">WASSCE English Language Exam · SC 3022 / SC 302108 · 2025</div>
+      </div>
+
+      <!-- STUDENT INFO GRID -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:20px;">
+        <div style="border:1px solid #ccc;border-radius:6px;padding:10px;">
+          <div style="font-size:0.65rem;color:#888;text-transform:uppercase;letter-spacing:1px;">Full Name</div>
+          <div style="font-size:1rem;font-weight:800;color:#1a1a1a;" id="ps_name">—</div>
+        </div>
+        <div style="border:1px solid #ccc;border-radius:6px;padding:10px;">
+          <div style="font-size:0.65rem;color:#888;text-transform:uppercase;letter-spacing:1px;">Index Number</div>
+          <div style="font-size:1rem;font-weight:800;" id="ps_id">—</div>
+        </div>
+        <div style="border:1px solid #ccc;border-radius:6px;padding:10px;">
+          <div style="font-size:0.65rem;color:#888;text-transform:uppercase;letter-spacing:1px;">MCQ Score</div>
+          <div style="font-size:1rem;font-weight:800;color:#1B4D2E;" id="ps_score">—</div>
+        </div>
+        <div style="border:1px solid #ccc;border-radius:6px;padding:10px;">
+          <div style="font-size:0.65rem;color:#888;text-transform:uppercase;letter-spacing:1px;">Grade</div>
+          <div style="font-size:1.6rem;font-weight:900;" id="ps_grade">—</div>
+        </div>
+      </div>
+
+      <!-- SECTION B: COMPREHENSION -->
+      <div style="border:2px solid #1B4D2E;border-radius:8px;padding:14px 18px;margin-bottom:18px;page-break-inside:avoid;">
+        <div style="font-size:1rem;font-weight:900;color:#1B4D2E;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:12px;">📖 SECTION B – COMPREHENSION (Question 6)</div>
+        <div id="ps_comp_answers"></div>
+      </div>
+
+      <!-- SECTION C: SUMMARY -->
+      <div style="border:2px solid #D4AF37;border-radius:8px;padding:14px 18px;margin-bottom:18px;page-break-inside:avoid;">
+        <div style="font-size:1rem;font-weight:900;color:#7a5c00;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:12px;">📄 SECTION C – SUMMARY (Question 7)</div>
+        <div style="margin-bottom:12px;">
+          <div style="font-size:0.75rem;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:4px;">7(a) — Factors that make a nation great:</div>
+          <div id="ps_q7a" style="font-size:0.9rem;line-height:1.7;border:1px solid #ddd;border-radius:6px;padding:10px;min-height:40px;white-space:pre-wrap;">—</div>
+        </div>
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:4px;">7(b) — Factors that hinder national greatness:</div>
+          <div id="ps_q7b" style="font-size:0.9rem;line-height:1.7;border:1px solid #ddd;border-radius:6px;padding:10px;min-height:40px;white-space:pre-wrap;">—</div>
+        </div>
+      </div>
+
+      <!-- SECTION A: ESSAY -->
+      <div style="border:2px solid #C0392B;border-radius:8px;padding:14px 18px;margin-bottom:18px;page-break-inside:avoid;">
+        <div style="font-size:1rem;font-weight:900;color:#7a1208;border-bottom:1px solid #ccc;padding-bottom:8px;margin-bottom:12px;">✍️ SECTION A – ESSAY</div>
+        <div id="ps_essay_question" style="font-size:0.8rem;font-style:italic;color:#555;margin-bottom:8px;"></div>
+        <div id="ps_essay_answer" style="font-size:0.9rem;line-height:1.8;border:1px solid #ddd;border-radius:6px;padding:10px;min-height:80px;white-space:pre-wrap;">—</div>
+        <div id="ps_word_count" style="font-size:0.75rem;color:#888;margin-top:6px;text-align:right;"></div>
+      </div>
+
+      <!-- FOOTER -->
+      <div style="text-align:center;border-top:2px solid #1B4D2E;padding-top:12px;font-size:0.7rem;color:#aaa;">
+        Printed from HangOut Publications Exam Hub · © 2025 · cudjoemensah5@gmail.com
+      </div>
+    </div>
+
+    <div class="kente-divider"></div>
+    <div style="color:var(--gold);font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:12px;">📋 Answer Breakdown</div>
+    <div id="breakdownContent"></div>
+    <div class="footer">© 2025 <span>HangOut Publications</span> · UPSA Exam Hub</div>
+  </div>
+</div>
+
+<script>
+// ======================== EXAM DATA ========================
+const EXAM_PASSWORD = "WAEC2025";
+let violations = 0;
+let timerInterval = null;
+let timeLeft = 3600;
+let examStartTime = null;
+let inactivityTimer = null;
+let inactivityCountdown = null;
+let midPopupShown = false;
+let studentData = {};
+let answers = {};
+let essayAnswers = {};
+let alarmAudio = null;
+let securityFrozen = false;
+
+// === OBJECTIVE QUESTIONS (50 MCQ from paper) ===
+const mcqQuestions = [
+  // Section I – Antonyms
+  {q:"You are too <u>arrogant</u>, you must learn to be .......", opts:["honest","weak","timid","humble"], ans:3, type:"mcq"},
+  {q:"These traders must not mix <u>fake</u> currency notes with......... ones.", opts:["genuine","good","lawful","true"], ans:0, type:"mcq"},
+  {q:"In her annual report, the CEO <u>scolded</u> the lazy workers but ....... the diligent ones.", opts:["admired","commended","recommended","remembered"], ans:1, type:"mcq"},
+  {q:"The weather is always <u>serene</u> in some countries, but .......", opts:["volatile","turbulent","strong","unkind"], ans:0, type:"mcq"},
+  {q:"Follow the <u>specific</u> instructions and forget about the ........ ones.", opts:["general","familiar","detailed","reliable"], ans:0, type:"mcq"},
+  {q:"We live in a time that <u>unscrupulous</u> people take advantage of the .......", opts:["upright","capable","simple","cautious"], ans:0, type:"mcq"},
+  {q:"Instead of ....... the thief, his kinsmen actually <u>hailed</u> him.", opts:["protecting","despising","denouncing","attacking"], ans:2, type:"mcq"},
+  {q:"Most radio stations broadcast on <u>obsolete</u> equipment; only few use....... ones.", opts:["refurbished","present","modern","civilized"], ans:2, type:"mcq"},
+  {q:"Some of the people think the murder of the child was <u>premeditated</u>; others think it was ......", opts:["unintentional","unfortunate","hidden","needless"], ans:0, type:"mcq"},
+  {q:"How you passed all your <u>compulsory</u> subjects and failed the ......... one surprises me.", opts:["popular","optional","easy","basic"], ans:1, type:"mcq"},
+  // Section II – Gap fill
+  {q:"All delegates voted in ...... of the motion.", opts:["agreement","compliance","acceptance","favour"], ans:3, type:"mcq"},
+  {q:"In spite of her busy schedule, the boss was ........ enough to visit the janitor at the hospital.", opts:["forthright","courteous","considerate","gentle"], ans:2, type:"mcq"},
+  {q:"Advertisers use various means to entice ........ buyers to purchase their goods.", opts:["suitable","prospective","prosperous","expectant"], ans:1, type:"mcq"},
+  {q:"The date of many historical artefacts cannot be ........ with certainty.", opts:["reclaimed","determined","reviewed","deduced"], ans:1, type:"mcq"},
+  {q:"I do not have the ........ doubt about Loki's integrity.", opts:["very","less","least","little"], ans:2, type:"mcq"},
+  {q:"Clever students ........ ambitious aspirations for the future.", opts:["contain","programme","harbour","predict"], ans:2, type:"mcq"},
+  {q:"If given the chance, I ........ love to live my life all over again.", opts:["shall","should","would","will"], ans:2, type:"mcq"},
+  {q:"Their building project was ......... for lack of funds.", opts:["forgotten","abandoned","renounced","rejected"], ans:1, type:"mcq"},
+  {q:"Good wine is a ........ to a good meal.", opts:["completion","compliment","companion","complement"], ans:3, type:"mcq"},
+  {q:"Many studies have been conducted to ....... the problem of depression.", opts:["attack","address","broaden","express"], ans:1, type:"mcq"},
+  // Section III – Synonyms
+  {q:"To get the best from the team, the coach <u>integrated</u> the old players and the young ones.", opts:["joined","fitted","added","blended"], ans:3, type:"mcq"},
+  {q:"Some people <u>parade</u> their wealth in order to gain popularity.", opts:["give out","manage","share","display"], ans:3, type:"mcq"},
+  {q:"Robert succeeded through <u>perseverance</u>.", opts:["persistence","knowledge","inspiration","accomplishment"], ans:0, type:"mcq"},
+  {q:"Though their prefect, I am <u>impotent</u> when it comes to applying the rules.", opts:["powerless","unsuccessful","unworthy","proud"], ans:0, type:"mcq"},
+  {q:"Atinge wonders why Koomi has suddenly become <u>conceited</u> after his promotion.", opts:["irritating","haughty","selfish","disrespectful"], ans:1, type:"mcq"},
+  {q:"Writing articles became the <u>focal</u> point of Abu's life after his retirement.", opts:["singular","actual","chosen","central"], ans:3, type:"mcq"},
+  {q:"Some teenagers are <u>devastated</u> by the slightest criticism.", opts:["defeated","deceived","derailed","distressed"], ans:3, type:"mcq"},
+  {q:"Buba was <u>stubborn</u> in his refusal to meet the delegation.", opts:["hard","changeless","unyielding","strong"], ans:2, type:"mcq"},
+  {q:"I wish Jojo would stop <u>pestering</u> me about decorating the room.", opts:["bothering","reminding","involving","compelling"], ans:0, type:"mcq"},
+  {q:"Whenever <u>avarice</u> rears its ugly head, it should be avoided.", opts:["antagonism","greed","anger","selfishness"], ans:1, type:"mcq"},
+  // Section IV – Idioms
+  {q:"Aba spent the day sorting through a box full of odds and ends. The box held:", opts:["assorted items","unusual materials","unimportant items","reserved materials"], ans:0, type:"mcq"},
+  {q:"The headmaster <u>kept his balance</u> during the meeting despite insults. He:", opts:["stood still","proved stubborn","remained calm","did not yield"], ans:2, type:"mcq"},
+  {q:"At the conference yesterday, we <u>covered much ground</u>. This means we:", opts:["refused to discuss many things","forgot many issues","used a lot of space","treated a lot of issues"], ans:3, type:"mcq"},
+  {q:"The findings are <u>at odds with</u> what is going on in the country. The findings are:", opts:["under government direction","out of the ordinary","different from the reality","made public"], ans:2, type:"mcq"},
+  {q:"Alice was <u>tickled pink</u> when her prodigal sister arrived home. Alice was:", opts:["jealous","very happy","indifferent","very sad"], ans:1, type:"mcq"},
+  {q:"We arrived late and saw our father, <u>of all people</u>, dancing. We were:", opts:["did not know our father was there","should have gone earlier","were surprised to find our father dancing","found our father dancing with everybody"], ans:2, type:"mcq"},
+  {q:"Adoko <u>wore his heart on his sleeve</u>. Adoko:", opts:["kept strictly to himself","allowed his feelings to be seen by outsiders","brought his feelings under control","followed his heart's desires"], ans:1, type:"mcq"},
+  {q:"Driving is not difficult once you <u>get the hang of it</u>. It is not difficult once you:", opts:["operate it well","display it openly","understand it","live with it"], ans:2, type:"mcq"},
+  {q:"The manager returned to find that his secretary had <u>packed in</u> her job. She had:", opts:["fallen ill","closed the office","resigned her post","ran away"], ans:2, type:"mcq"},
+  {q:"The politician rewarded all those who <u>stood by him</u> during the election. He rewarded those who:", opts:["respected him","supported him","comforted him","saved him"], ans:1, type:"mcq"},
+  // Section V – Cloze passage
+  {q:"Music affects their —41— strongly (fill in the blank):", opts:["situations","emotions","manners","affections"], ans:1, type:"mcq"},
+  {q:"What runs as undercurrent in all music is —42— (fill in the blank):", opts:["rhythm","rhyme","mood","tone"], ans:0, type:"mcq"},
+  {q:"People are attracted to music because of the —43— they relate to (fill in the blank):", opts:["registers","themes","contents","lyrics"], ans:1, type:"mcq"},
+  {q:"Good musicians pay attention to how well they —44— their songs (fill in the blank):", opts:["design","build","compose","structure"], ans:2, type:"mcq"},
+  {q:"Musicians have uniquely different —45— and interests (fill in the blank):", opts:["attributes","skills","talents","desires"], ans:2, type:"mcq"},
+  {q:"Such —46— are bound to have their own appeal (fill in the blank):", opts:["genres","styles","categories","approaches"], ans:0, type:"mcq"},
+  {q:"If a song hits the —47—, a lot of people enjoy it (fill in the blank):", opts:["leagues","handles","numbers","charts"], ans:3, type:"mcq"},
+  {q:"It brings more money to the —48— (fill in the blank):", opts:["originator","artiste","director","inventor"], ans:1, type:"mcq"},
+  {q:"A musician needs a manager to oversee the —49— and marketing of the song (fill in the blank):", opts:["advertising","manufacturing","production","formation"], ans:2, type:"mcq"},
+  {q:"Only a few make it to the top and become —50— (fill in the blank):", opts:["celebrities","champions","personalities","winners"], ans:0, type:"mcq"},
+];
+
+// === ESSAY QUESTIONS ===
+const essayQuestions = [
+  {
+    id:"essay1",
+    section:"SECTION A – ESSAY (Choose ONE)",
+    q:"<strong>Question 1:</strong> The National Science and Mathematics Quiz is now a popular programme on the school calendar. Write a letter to your friend in another school explaining the benefits of participating in the Regional or National Science and Mathematics Quiz competition.",
+    minWords:450, type:"essay"
+  },
+  {
+    id:"essay2",
+    section:"",
+    q:"<strong>Question 2:</strong> Write an article suitable for publication in a teenage magazine explaining <strong>three</strong> ways teenagers can avoid boredom.",
+    minWords:450, type:"essay"
+  },
+  {
+    id:"essay3",
+    section:"",
+    q:"<strong>Question 3:</strong> Write a letter to your District Chief Executive in which you complain about <strong>three</strong> problems that students in the district are facing and suggest <strong>three</strong> solutions to them.",
+    minWords:450, type:"essay"
+  },
+  {
+    id:"essay4",
+    section:"",
+    q:"<strong>Question 4:</strong> Write a suitable essay to end with the statement: <em>I woke up and it was all a terrible dream.</em>",
+    minWords:450, type:"essay"
+  },
+  {
+    id:"essay5",
+    section:"",
+    q:"<strong>Question 5:</strong> You represented your country during an International Youth Summit where your country was chosen to host the event in the coming year. Write an acceptance speech, highlighting at least <strong>three</strong> things that make your country and people special.",
+    minWords:450, type:"essay"
+  },
+];
+
+// Section B comprehension question (structural – student reads and answers)
+const compQuestion = {
+  section:"SECTION B – COMPREHENSION (20 marks)",
+  q:`<strong>Question 6:</strong> Read the following passage about Bibo and answer all questions below:<br><br>
+  <div style="background:rgba(0,0,0,0.3);border-left:3px solid var(--gold);padding:12px 16px;margin:10px 0;border-radius:8px;font-size:0.88rem;line-height:1.7;color:#ddd;">
+  Right from childhood, Bibo dreamt of becoming a pilot. Living close to an airbase in the country's capital, he used to be drawn to the mesmerising sight of combat jets manoeuvring in the sky above him during practice sessions. "One day," he said to his mother at the marketplace, where they had gone to buy soup ingredients, "I shall be flying one of those." His mother took a long look at him and smiled before saying, "Once you can conceive anything in your mind, my dear boy, you can achieve it." Slowly, Bibo nodded, still staring skywards in wonderment. After letting him soak in the show for a few more seconds, Bibo's mother patted him on the back and said, "But you must be prepared always to go the extra mile and never to give up, for nothing good comes easy."<br><br>
+  From that day on, a steely resolve formed in the nine-year-old's mind. He was going to give it his best shot… [Passage continues — refer to your exam booklet for full text]
+  </div>
+  <strong>Answer ALL sub-questions (a–i):</strong>`,
+  subquestions:[
+    {id:"q6a", q:"(a) What inspired Bibo to dream of pursuing a career in the air force?", type:"short"},
+    {id:"q6b", q:"(b) How old was Bibo when his mother gave him a pep talk at the marketplace?", type:"short"},
+    {id:"q6c", q:"(c) Why were Bibo's parents not bothered about his obsession with flying planes?", type:"short"},
+    {id:"q6d", q:"(d) Why did Bibo's parents give him a device on which he could access only educational content?", type:"short"},
+    {id:"q6e", q:"(e) What led Bibo to a life of penury after his parents' death?", type:"short"},
+    {id:"q6f", q:"(f) How did Bibo contribute to his foster family's income?", type:"short"},
+    {id:"q6g", q:"(g) <em>...he slugged it out with life...</em> — What figure of speech is used in this expression?", type:"short"},
+    {id:"q6h1", q:"(h)(i) <em>...where they had gone to buy soup ingredients...</em> — What is the grammatical name of this expression?", type:"short"},
+    {id:"q6h2", q:"(h)(ii) What is the function of this expression?", type:"short"},
+    {id:"q6i", q:"(i) For each word, provide a synonym as used in the passage: (i) mesmerising (ii) wonderment (iii) steely (iv) affectionate (v) augment (vi) deprivations", type:"short"},
+  ]
+};
+
+// ======================== SECURITY ========================
+function createAlarm() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    function beep(freq, start, dur) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = freq;
+      o.type = 'square';
+      g.gain.setValueAtTime(0.8, ctx.currentTime + start);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
+      o.start(ctx.currentTime + start);
+      o.stop(ctx.currentTime + start + dur);
+    }
+    // Siren pattern
+    for(let i=0;i<6;i++){
+      beep(880, i*0.3, 0.25);
+      beep(440, i*0.3+0.15, 0.15);
+    }
+  } catch(e){}
+}
+
+function triggerSecurity(msg) {
+  violations++;
+  document.getElementById('violBadge').textContent = `⚠️ Violations: ${violations}/3`;
+  document.getElementById('violationCount').textContent = `Violations: ${violations}/3`;
+  document.getElementById('securityMsg').innerHTML = msg;
+  const overlay = document.getElementById('securityOverlay');
+  overlay.classList.add('active','strobe');
+  createAlarm();
+  securityFrozen = true;
+  if(violations >= 3) {
+    overlay.classList.remove('strobe');
+    document.getElementById('securityMsg').innerHTML = '🚨 3 VIOLATIONS REACHED!<br>Your exam is being auto-submitted.';
+    document.getElementById('violationCount').textContent = 'Exam auto-submitted!';
+    setTimeout(() => submitExam(true), 3000);
+  }
+}
+
+function dismissSecurity() {
+  if(violations < 3) {
+    document.getElementById('securityOverlay').classList.remove('active','strobe');
+    securityFrozen = false;
+  }
+}
+
+// Tab visibility
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden && document.getElementById('examScreen').classList.contains('active')) {
+    triggerSecurity('🚨 TAB SWITCHING DETECTED!<br><br>You left the exam tab.<br>Return immediately.');
+  }
+});
+
+// Right-click
+document.addEventListener('contextmenu', e => { if(document.getElementById('examScreen').classList.contains('active')) e.preventDefault(); });
+
+// Key combos
+document.addEventListener('keydown', e => {
+  if(!document.getElementById('examScreen').classList.contains('active')) return;
+  const blocked = (e.ctrlKey && ['u','s','i','c','a','p'].includes(e.key.toLowerCase())) || e.key === 'F12';
+  if(blocked) { e.preventDefault(); triggerSecurity('⛔ KEYBOARD SHORTCUT BLOCKED!<br><br>This action is not permitted during the exam.'); }
+});
+
+// Copy/paste
+document.addEventListener('copy', e => { if(document.getElementById('examScreen').classList.contains('active')) e.preventDefault(); });
+document.addEventListener('paste', e => { if(document.getElementById('examScreen').classList.contains('active')) e.preventDefault(); });
+
+// Inactivity
+let lastActivity = Date.now();
+function resetActivity() { lastActivity = Date.now(); clearInactivity(); }
+document.addEventListener('mousemove', resetActivity);
+document.addEventListener('keydown', resetActivity);
+document.addEventListener('click', resetActivity);
+document.addEventListener('touchstart', resetActivity);
+
+function clearInactivity() {
+  if(inactivityTimer) clearTimeout(inactivityTimer);
+  if(inactivityCountdown) clearInterval(inactivityCountdown);
+  document.getElementById('inactivityOverlay').classList.remove('active');
+}
+
+function startInactivityWatch() {
+  clearInactivity();
+  inactivityTimer = setTimeout(() => {
+    if(!document.getElementById('examScreen').classList.contains('active')) return;
+    document.getElementById('inactivityOverlay').classList.add('active');
+    let count = 30;
+    document.getElementById('inactivityCount').textContent = count;
+    inactivityCountdown = setInterval(() => {
+      count--;
+      document.getElementById('inactivityCount').textContent = count;
+      if(count <= 0) { clearInterval(inactivityCountdown); submitExam(true); }
+    }, 1000);
+  }, 60000);
+}
+
+// ======================== PASSWORD ========================
+function checkPassword() {
+  const val = document.getElementById('pwdInput').value.trim().toUpperCase();
+  if(val === EXAM_PASSWORD) {
+    document.getElementById('pwdOverlay').classList.remove('active');
+  } else {
+    document.getElementById('pwdErr').style.display = 'block';
+    document.getElementById('pwdInput').value = '';
+    document.getElementById('pwdInput').style.borderColor = 'var(--kente-red)';
+    setTimeout(() => { document.getElementById('pwdInput').style.borderColor = ''; }, 1500);
+  }
+}
+document.getElementById('pwdInput').addEventListener('keypress', e => { if(e.key==='Enter') checkPassword(); });
+
+// ======================== REGISTRATION ========================
+function startExam() {
+  const name = document.getElementById('regName').value.trim();
+  const id = document.getElementById('regId').value.trim();
+  const school = document.getElementById('regSchool').value;
+  const prog = document.getElementById('regProg').value;
+  if(!name||!id||!school||!prog) { alert('Please fill in all fields to begin the exam.'); return; }
+  studentData = { name, id, school, prog };
+
+  // Check attempt
+  const key = `wassce_eng_attempt_${id}`;
+  if(sessionStorage.getItem(key)) { alert('You have already completed this exam. Only 1 attempt is allowed.'); return; }
+
+  document.getElementById('studentNameDisplay').textContent = name;
+  document.getElementById('studentIdDisplay').textContent = `ID: ${id}`;
+  document.getElementById('examWatermark').textContent = `${name} · ${id}`;
+
+  showScreen('examScreen');
+  renderExam();
+  startTimer();
+  startInactivityWatch();
+  setInterval(startInactivityWatch, 61000);
+
+  // Mid-exam popup at 30 min
+  setTimeout(() => {
+    if(!midPopupShown) { midPopupShown = true; document.getElementById('midPopup').classList.add('active'); }
+  }, 1800000);
+}
+
+// ======================== MCQ ONE-AT-A-TIME ========================
+let currentMCQ = 0;
+let mcqPhaseComplete = false;
+
+function renderExam() {
+  // Start with MCQ phase
+  renderMCQPhase();
+}
+
+function renderMCQPhase() {
+  mcqPhaseComplete = false;
+  let html = `
+  <div class="section-header" style="margin-top:80px;">
+    <div class="kente-stripe"></div>
+    <h2>📝 PART A – OBJECTIVES</h2>
+    <p>50 Multiple Choice Questions · Answer ALL · <strong style="color:var(--kente-red);">No going back once you proceed!</strong></p>
+  </div>
+  <div class="section-instruction">🖊️ Select your answer and click <strong>NEXT</strong> to proceed. You <strong>cannot</strong> return to a previous question.</div>
+  <div class="dot-tracker" id="dotTracker"></div>
+  <div id="mcqSingle"></div>`;
+  document.getElementById('examContent').innerHTML = html;
+
+  // Build dot tracker
+  let dots = '';
+  mcqQuestions.forEach((_,i) => { dots += `<div class="q-dot" id="dot_${i}"></div>`; });
+  document.getElementById('dotTracker').innerHTML = dots;
+
+  // Add navigator bar
+  document.getElementById('examContent').insertAdjacentHTML('afterend', `
+  <div class="mcq-navigator" id="mcqNavigator">
+    <button class="mcq-nav-btn" id="prevMCQBtn" onclick="prevMCQ()" disabled>← Back</button>
+    <div class="mcq-nav-info" id="mcqNavInfo">Question 1 of 50</div>
+    <button class="mcq-nav-btn next-btn" id="nextMCQBtn" onclick="nextMCQ()">Next →</button>
+  </div>`);
+
+  showMCQ(0);
+}
+
+function showMCQ(i) {
+  currentMCQ = i;
+  const q = mcqQuestions[i];
+  const letters = ['A','B','C','D'];
+
+  // Update dots
+  mcqQuestions.forEach((_,di) => {
+    const dot = document.getElementById(`dot_${di}`);
+    if(!dot) return;
+    dot.className = 'q-dot' + (answers[di] !== undefined ? ' answered' : '') + (di === i ? ' current' : '');
+  });
+
+  // Nav info
+  document.getElementById('mcqNavInfo').textContent = `Question ${i+1} of ${mcqQuestions.length}`;
+
+  // Prev button: always disabled (no going back)
+  document.getElementById('prevMCQBtn').disabled = true;
+
+  // Next button label
+  const nextBtn = document.getElementById('nextMCQBtn');
+  nextBtn.textContent = i === mcqQuestions.length - 1 ? 'Finish Objectives →' : 'Next →';
+
+  let optHtml = '';
+  q.opts.forEach((opt, oi) => {
+    const sel = answers[i] === oi ? 'selected' : '';
+    optHtml += `<label class="option-label ${sel}" id="opt_${i}_${oi}" onclick="selectMCQ(${i},${oi})">
+      <div class="option-key">${letters[oi]}</div>
+      <span>${opt}</span>
+    </label>`;
+  });
+
+  document.getElementById('mcqSingle').innerHTML = `
+  <div class="question-card" style="margin-top:16px;" id="qcard_${i}">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="question-num">${i+1}</div>
+      <div style="color:#aaa;font-size:0.75rem;">${getSectionLabel(i)}</div>
+    </div>
+    <div class="question-text">${q.q}</div>
+    <div class="options-grid" style="margin-top:14px;">${optHtml}</div>
+  </div>`;
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function getSectionLabel(i) {
+  if(i<10) return 'Section I · Antonyms';
+  if(i<20) return 'Section II · Gap Fill';
+  if(i<30) return 'Section III · Synonyms';
+  if(i<40) return 'Section IV · Idioms';
+  return 'Section V · Cloze Passage';
+}
+
+function prevMCQ() { /* disabled - no going back */ }
+
+function nextMCQ() {
+  if(answers[currentMCQ] === undefined) {
+    if(!confirm('You have not selected an answer for this question. Skip it and move on? You cannot return.')) return;
+  }
+  if(currentMCQ < mcqQuestions.length - 1) {
+    showMCQ(currentMCQ + 1);
+  } else {
+    // MCQ done — move to written sections
+    finishMCQPhase();
+  }
+}
+
+function selectMCQ(qi, oi) {
+  answers[qi] = oi;
+  document.querySelectorAll(`[id^="opt_${qi}_"]`).forEach(l => l.classList.remove('selected'));
+  document.getElementById(`opt_${qi}_${oi}`).classList.add('selected');
+  // Update dot
+  const dot = document.getElementById(`dot_${qi}`);
+  if(dot) dot.classList.add('answered');
+  updateProgress();
+}
+
+function finishMCQPhase() {
+  mcqPhaseComplete = true;
+  // Remove navigator
+  const nav = document.getElementById('mcqNavigator');
+  if(nav) nav.remove();
+  renderWrittenSections();
+}
+
+function renderWrittenSections() {
+  let html = '';
+
+  // --- SECTION B: COMPREHENSION ---
+  html += `<div class="section-header" style="margin-top:30px;"><div class="kente-stripe"></div><h2>📖 SECTION B – COMPREHENSION (20 marks)</h2><p>Read the passage carefully and answer ALL sub-questions (a–i). Advised time: 30 minutes.</p></div>`;
+
+  // FULL BIBO PASSAGE
+  html += `<div class="question-card">
+    <div class="question-text" style="margin-bottom:14px;"><strong>Question 6:</strong> Read the following passage carefully and answer the questions on it.</div>
+    <div style="background:rgba(0,0,0,0.35);border-left:4px solid var(--gold);padding:18px 20px;border-radius:10px;font-size:0.88rem;line-height:1.85;color:#ddd;margin-bottom:20px;">
+      <p style="margin-bottom:12px;">Right from childhood, Bibo dreamt of becoming a pilot. Living close to an airbase in the country's capital, he used to be drawn to the <u>mesmerising</u> sight of combat jets manoeuvring in the sky above him during practice sessions. "One day," he said to his mother at the marketplace, <u>where they had gone to buy soup ingredients</u>, "I shall be flying one of those." His mother took a long look at him and smiled before saying, "Once you can conceive anything in your mind, my dear boy, you can achieve it." Slowly, Bibo nodded, still staring skywards in <u>wonderment</u>. After letting him soak in the show for a few more seconds, Bibo's mother patted him on the back and said, "But you must be prepared always to go the extra mile and never to give up, for nothing good comes easy."</p>
+      <p style="margin-bottom:12px;">From that day on, a <u>steely</u> resolve formed in the nine-year-old's mind. He was going to give it his best shot. He then requested that his parents buy him the relevant books. As loving parents who wanted the best for their inquisitive child, they obliged him. They also bought him an Internet-enabled handheld device, on which he could access only educational content for children. And so, every day Bibo devoted time to learning something new about aviation and the air force. So committed to this quest for success in combat aviation was he that it became something of an obsession, and he would sometimes mumble aeronautical terms in his sleep. However, Bibo's parents didn't worry too much because his performance in school kept improving.</p>
+      <p style="margin-bottom:12px;">Soon, Bibo was admitted to secondary school and continued to excel. However, as he got to the final year of senior secondary school, tragedy struck in the family! While returning from a relative's burial in the countryside, Bibo's parents' saloon car was crushed by a truck whose driver had been intoxicated. All of a sudden, Bibo became an orphan. "How was he going to fulfil his dreams without the support of his <u>affectionate</u> parents?" he worried. With his parents' assets inaccessible because of legal complications, Bibo had to adjust to a new life in the care of less well-off foster parents. There, he experienced the unpleasant side of life. To earn his meals, for instance, he had to engage in hawking vegetables to <u>augment</u> the family's income. Through all of these, however, he never lost sight of his dream.</p>
+      <p>Day after day, <u>he slugged it out with life</u>, enduring <u>deprivations</u> and taking it all in his stride. In the end, at twenty-one — five good years after leaving secondary school — he finally managed to raise the money for the entrance examination into Air Force University. Because of Bibo's extraordinary performance in the selection test, several organisations offered him a full scholarship. At last, he was on the way to realising his dream — and he would never forget his mother's marketplace pep talk.</p>
+    </div>
+    <strong style="color:var(--gold);font-size:0.9rem;">Answer ALL sub-questions (a–i) below:</strong>
+  </div>`;
+
+  compQuestion.subquestions.forEach(sq => {
+    html += `<div class="question-card" style="padding:16px 20px;">
+      <div class="question-text" style="margin-bottom:8px;font-size:0.9rem;">${sq.q}</div>
+      <textarea class="essay-area" id="${sq.id}" rows="3" placeholder="Write your answer here..." oninput="updateProgress()"></textarea>
+    </div>`;
+  });
+
+  // --- SECTION C: SUMMARY (with full passage) ---
+  html += `<div class="section-header" style="margin-top:30px;"><div class="kente-stripe"></div><h2>📄 SECTION C – SUMMARY (30 marks)</h2><p>Read the passage carefully and answer both questions. Advised time: 40 minutes.</p></div>`;
+  html += `<div class="section-instruction">Write in <strong>THREE</strong> sentences, <strong>one</strong> for each factor.</div>`;
+
+  // FULL SUMMARY PASSAGE
+  html += `<div class="question-card">
+    <div class="question-text" style="margin-bottom:14px;"><strong>Question 7:</strong> Read the following passage carefully and answer the questions on it.</div>
+    <div style="background:rgba(0,0,0,0.35);border-left:4px solid var(--kente-yellow);padding:18px 20px;border-radius:10px;font-size:0.88rem;line-height:1.85;color:#ddd;margin-bottom:20px;">
+      <p style="margin-bottom:12px;">Every nation aspires to greatness, but not all nations are able to achieve it. Any nation aspiring to be great must educate its citizens, as an ignorant citizenry cannot make a nation great. A nation can be considered great if it has a high percentage of well-educated, innovative and skilled personnel. It is in a knowledge-driven economy that inventions can occur and jobs are created. This cycle of learning and innovation fuels economic growth. All developed nations have high literacy levels, whereas underdeveloped nations invest very little in education, and therefore fall short of the desired literacy level.</p>
+      <p style="margin-bottom:12px;">Then, consider the citizenry. What roles do they play in promoting or inhibiting the economic growth of the country? When you have people who believe in self-aggrandisement rather than corporate welfare and national progress, you can forget about national greatness. Where this obtains, people are engaged in the endless activity of feathering their own nests rather than promoting the common good. Both individual and corporate responsibility are required if a nation is to achieve success or greatness. Realise that roads, hospitals, schools, power supply and the like can only be made available through concerted efforts and sustained collaboration.</p>
+      <p style="margin-bottom:12px;">Related to that is the problem of nepotism. Nepotism on a large scale can turn into massive corruption and when unchecked, it systematically undermines merit-based progress. Think of a building project, for example, the execution of which is handled by an accountant — a cousin of the chairman in charge — instead of a qualified civil engineer. Think also of employing relatives who are half-baked graduates in the teaching or health services. The level of damage that such actions cause is better imagined.</p>
+      <p style="margin-bottom:12px;">It is unfortunate that many nations aspiring to be great are experiencing social and political unrest. Investors are not attracted to countries where there are communal conflicts, kidnappings and thuggery, among others. Violence scares away most opportunities. No investor will feel confident enough to establish a business where there is unrest; and without investments, there will be increased unemployment, continued dependence on other countries for most basic needs and a high level of poverty. Development and national growth need peace to thrive.</p>
+      <p>Many people believe that the availability of natural resources such as mineral deposits makes a nation great. Such people had better think again — natural resources mean nothing alone! Natural resources can help only where there are enlightened, committed, selfless and dedicated citizens to tap them. Otherwise, the vast resources will soon be wasted. Let us not forget that Singapore and Japan have very few natural resources but are among the greatest nations of the world. These are nations with highly competent, dedicated and patriotic citizens. So, it is brainpower and commitment rather than the mere possession of natural resources that promote a country's greatness.</p>
+    </div>
+  </div>`;
+
+  html += `<div class="question-card">
+    <div class="question-num">7a</div>
+    <div class="question-text"><strong>Question 7(a):</strong> In <strong>three</strong> sentences, <strong>one for each</strong>, summarise the factors that make a nation great.</div>
+    <textarea class="essay-area" id="q7a" rows="5" placeholder="Write three sentences summarising factors that make a nation great..." oninput="updateProgress()"></textarea>
+  </div>
+  <div class="question-card">
+    <div class="question-num">7b</div>
+    <div class="question-text"><strong>Question 7(b):</strong> In <strong>three</strong> sentences, <strong>one for each</strong>, summarise the factors that hinder a nation's greatness.</div>
+    <textarea class="essay-area" id="q7b" rows="5" placeholder="Write three sentences summarising factors that hinder national greatness..." oninput="updateProgress()"></textarea>
+  </div>`;
+
+  // --- SECTION A: ESSAYS ---
+  html += `<div class="section-header" style="margin-top:30px;"><div class="kente-stripe"></div><h2>✍️ SECTION A – ESSAY (50 marks)</h2><p>Answer ONE question only. Your answer should NOT be less than 450 words. Advised time: 50 minutes.</p></div>`;
+  html += `<div class="section-instruction">⚠️ Choose and answer <strong>ONE</strong> question only from Questions 1–5 below. Write at least 450 words.</div>`;
+  essayQuestions.forEach((eq, i) => {
+    html += `<div class="question-card">
+      <div class="question-num">E${i+1}</div>
+      <div class="question-text">${eq.q}</div>
+      <textarea class="essay-area" id="${eq.id}" rows="12" placeholder="Write your essay here (minimum 450 words)..." oninput="countWords('${eq.id}', 'wc_${eq.id}', 450); updateProgress()"></textarea>
+      <div class="word-count" id="wc_${eq.id}">Words: 0 / 450 minimum</div>
+    </div>`;
+  });
+
+  document.getElementById('examContent').innerHTML = html;
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function countWords(id, wcId, min) {
+  const text = document.getElementById(id).value.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  const el = document.getElementById(wcId);
+  el.textContent = `Words: ${words} / ${min} minimum`;
+  el.style.color = words >= min ? '#2ECC71' : '#aaa';
+}
+
+function updateProgress() {
+  const mcqDone = Object.keys(answers).length;
+  const total = mcqQuestions.length;
+  const pct = Math.round((mcqDone / total) * 100);
+  const lbl = document.getElementById('progressLabel');
+  const fill = document.getElementById('progressFill');
+  if(lbl) lbl.textContent = `MCQ Answered: ${mcqDone} / ${total}`;
+  if(fill) fill.style.width = pct + '%';
+}
+
+function printSlip() {
+  document.getElementById('printSlip').style.display = 'block';
+  window.print();
+  setTimeout(() => { document.getElementById('printSlip').style.display = 'none'; }, 1000);
+}
+
+// ======================== TIMER ========================
+function startTimer() {
+  examStartTime = Date.now();
+  timerInterval = setInterval(() => {
+    if(securityFrozen) return;
+    timeLeft--;
+    const m = Math.floor(timeLeft/60), s = timeLeft%60;
+    const disp = document.getElementById('timerDisplay');
+    disp.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    disp.className = 'timer-display' + (timeLeft <= 300 ? ' danger' : timeLeft <= 600 ? ' warn' : '');
+    if(timeLeft <= 0) { clearInterval(timerInterval); submitExam(true); }
+  }, 1000);
+}
+
+// ======================== SUBMIT ========================
+function confirmSubmit() {
+  if(confirm('Are you sure you want to submit your examination? This action cannot be undone.')) submitExam(false);
+}
+
+function submitExam(auto) {
+  clearInterval(timerInterval);
+  clearInactivity();
+  sessionStorage.setItem(`wassce_eng_attempt_${studentData.id}`, '1');
+  const timeUsed = examStartTime ? Math.floor((Date.now()-examStartTime)/1000) : 3600-timeLeft;
+  const mins = Math.floor(timeUsed/60), secs = timeUsed%60;
+  const timeStr = `${mins}m ${secs}s`;
+
+  // Score MCQ
+  let score = 0;
+  const breakdown = [];
+  const letters = ['A','B','C','D'];
+  mcqQuestions.forEach((q,i) => {
+    const userAns = answers[i];
+    const correct = userAns === q.ans;
+    if(correct) score++;
+    breakdown.push({ qnum:i+1, qtext:q.q.replace(/<[^>]+>/g,'').substring(0,80)+'…', userAns: userAns !== undefined ? letters[userAns]+'. '+q.opts[userAns] : 'Not answered', correctAns: letters[q.ans]+'. '+q.opts[q.ans], correct, type:'mcq'});
+  });
+
+  // Grade
+  const pct = Math.round((score/50)*100);
+  let grade, gradeClass;
+  if(pct>=80){grade='A';gradeClass='grade-A';}
+  else if(pct>=65){grade='B';gradeClass='grade-B';}
+  else if(pct>=50){grade='C';gradeClass='grade-C';}
+  else{grade='D';gradeClass='grade-D';}
+
+  // Motivation
+  const motivations = {
+    A: { t:"Ɖekawɔe — Wo wɔ ɖe nyuie! Excellence is your destiny.", e:"You have demonstrated outstanding knowledge. Continue to reach even greater heights. Learning never ends!", tips:"🌟 Read widely beyond your syllabus. Lead study groups. Aim for university scholarships." },
+    B: { t:"Nyuie! — Wo le ɖe nyuie gbɔ. Good work — you are on the right path!", e:"Your performance is commendable. A little more effort and you'll hit that A grade!", tips:"📚 Review weak areas. Practice past questions daily. Ask your teacher for extra guidance." },
+    C: { t:"Ɖe gbɔ! — Tsɔ nuwɔwɔ sie. Don't give up — strengthen your effort!", e:"You passed, but there's significant room for improvement. Focus, discipline, and consistency will transform your grades.", tips:"🔁 Revise daily. Form small study groups. Start with easier topics to build confidence." },
+    D: { t:"Ŋkeke si gbɔna le ɖe sɔ — Tomorrow's success begins today!", e:"This result is a wake-up call, not a final verdict. Many great Ghanaians faced setbacks and rose above them. Get help, study harder, and return stronger!", tips:"🆘 See your teacher immediately. Use HangOut Publications study guides. Sleep well, eat well, study smart." },
+  };
+  const motiv = motivations[grade];
+
+  // Populate print slip — basic info
+  document.getElementById('ps_name').textContent = studentData.name;
+  document.getElementById('ps_id').textContent = studentData.id;
+  document.getElementById('ps_score').textContent = `${score} / 50 (${pct}%)`;
+  document.getElementById('ps_grade').textContent = grade;
+  document.getElementById('ps_grade').style.color = grade==='A'?'#27AE60':grade==='B'?'#3498DB':grade==='C'?'#F39C12':'#E74C3C';
+
+  // Populate print slip — SECTION B: Comprehension answers
+  const compIds = ['q6a','q6b','q6c','q6d','q6e','q6f','q6g','q6h','q6i'];
+  const compLabels = ['(a)','(b)','(c)','(d)','(e)','(f)','(g)','(h)','(i)'];
+  let compHtml = '';
+  compIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    const val = el ? el.value.trim() : '';
+    compHtml += `<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #eee;">
+      <div style="font-size:0.72rem;font-weight:700;color:#555;text-transform:uppercase;margin-bottom:3px;">Question 6${compLabels[i]}</div>
+      <div style="font-size:0.9rem;line-height:1.6;white-space:pre-wrap;">${val || '<span style="color:#bbb;font-style:italic;">No answer provided</span>'}</div>
+    </div>`;
+  });
+  document.getElementById('ps_comp_answers').innerHTML = compHtml;
+
+  // Populate print slip — SECTION C: Summary
+  const q7aEl = document.getElementById('q7a');
+  const q7bEl = document.getElementById('q7b');
+  document.getElementById('ps_q7a').textContent = q7aEl ? (q7aEl.value.trim() || 'No answer provided') : 'No answer provided';
+  document.getElementById('ps_q7b').textContent = q7bEl ? (q7bEl.value.trim() || 'No answer provided') : 'No answer provided';
+
+  // Populate print slip — SECTION A: Essay (whichever one was filled)
+  const essayIds = ['essay1','essay2','essay3','essay4','essay5'];
+  const essayLabels = [
+    'Q1 – Letter: Benefits of participating in National Science & Maths Quiz',
+    'Q2 – Article: Three ways teenagers can avoid boredom',
+    'Q3 – Letter to DCE: Three student problems and three solutions',
+    'Q4 – Creative essay ending: "I woke up and it was all a terrible dream"',
+    'Q5 – Acceptance speech: Three things that make your country special'
+  ];
+  let chosenEssay = '', chosenLabel = '', chosenWords = 0;
+  essayIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if(el && el.value.trim().length > chosenEssay.length) {
+      chosenEssay = el.value.trim();
+      chosenLabel = essayLabels[i];
+      chosenWords = chosenEssay ? chosenEssay.split(/\s+/).length : 0;
+    }
+  });
+  document.getElementById('ps_essay_question').textContent = chosenLabel || 'Essay question';
+  document.getElementById('ps_essay_answer').textContent = chosenEssay || 'No essay provided';
+  document.getElementById('ps_word_count').textContent = chosenWords ? `Word count: ${chosenWords} words` : '';
+
+  showScreen('resultScreen');
+  document.getElementById('gradeBadge').textContent = grade;
+  document.getElementById('gradeBadge').className = 'grade-badge ' + gradeClass;
+  document.getElementById('scoreText').textContent = `${score} / 50 (${pct}%)`;
+  document.getElementById('resultInfo').innerHTML = `
+    <div><span style="color:#aaa">Student:</span> <span class="info-val">${studentData.name}</span></div>
+    <div><span style="color:#aaa">Time Used:</span> <span class="info-val">${timeStr}</span></div>
+    <div><span style="color:#aaa">Programme:</span> <span class="info-val">${studentData.prog}</span></div>
+  `;
+  document.getElementById('motivationText').innerHTML = `
+    <div style="font-size:1.1rem;margin-bottom:8px;">${motiv.t}</div>
+    <div style="font-size:0.9rem;color:#ddd;margin-bottom:10px;">${motiv.e}</div>
+    <div style="font-size:0.85rem;color:var(--kente-yellow);">${motiv.tips}</div>
+  `;
+
+  // Breakdown
+  let bdHtml = '';
+  breakdown.forEach(b => {
+    bdHtml += `<div class="breakdown-item ${b.correct?'correct':'wrong'}">
+      <div class="breakdown-q">Q${b.qnum}: ${b.qtext}</div>
+      <div class="breakdown-ans">
+        ${b.correct ? `<span class="ans-correct">✅ ${b.correctAns}</span>` : `<span class="ans-wrong">❌ Your answer: ${b.userAns}</span> · <span class="ans-correct">✅ Correct: ${b.correctAns}</span>`}
+      </div>
+    </div>`;
+  });
+  // Essay note
+  bdHtml += `<div class="breakdown-item essay"><div class="breakdown-q" style="color:var(--kente-yellow);">📝 Essay & Comprehension sections are marked by your teacher. Please submit your written responses.</div></div>`;
+  document.getElementById('breakdownContent').innerHTML = bdHtml;
+
+  // Store for sharing
+  window._examResult = { score, pct, grade, timeStr, breakdown, studentData };
+}
+
+// ======================== SHARING ========================
+function shareWhatsApp() {
+  const r = window._examResult;
+  const wrong = r.breakdown.filter(b=>!b.correct).map(b=>`Q${b.qnum}`).join(', ');
+  const msg = `📋 *WASSCE English Language Result*\n` +
+    `👤 *Name:* ${r.studentData.name}\n` +
+    `🆔 *ID:* ${r.studentData.id}\n` +
+    `🏫 *School:* ${r.studentData.school}\n` +
+    `📚 *Programme:* ${r.studentData.prog}\n` +
+    `⏱️ *Time Used:* ${r.timeStr}\n` +
+    `📊 *Score:* ${r.score}/50 (${r.pct}%)\n` +
+    `🏆 *Grade:* ${r.grade}\n` +
+    `❌ *Wrong Questions:* ${wrong||'None'}\n\n` +
+    `_Powered by HangOut Publications · UPSA Exam Hub_`;
+  window.open(`https://wa.me/233531548864?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function shareGmail() {
+  const r = window._examResult;
+  const wrong = r.breakdown.filter(b=>!b.correct).map(b=>`Q${b.qnum}`).join(', ');
+  const sub = `WASSCE English Result – ${r.studentData.name} – Grade ${r.grade}`;
+  const body = `WASSCE English Language Examination Result\n\nStudent: ${r.studentData.name}\nID: ${r.studentData.id}\nSchool: ${r.studentData.school}\nProgramme: ${r.studentData.prog}\nTime Used: ${r.timeStr}\nScore: ${r.score}/50 (${r.pct}%)\nGrade: ${r.grade}\nWrong Questions: ${wrong||'None'}\n\nPowered by HangOut Publications · UPSA Exam Hub`;
+  window.open(`mailto:cudjoemensah5@gmail.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`, '_blank');
+}
+
+// ======================== UTILS ========================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function closeMidPopup() { document.getElementById('midPopup').classList.remove('active'); }
+</script>
+</body>
+</html>
